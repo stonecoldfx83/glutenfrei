@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8f5">
+<title>Glutenfrei | Lebensmittel-Check</title>
+<style>
+:root{--bg:#f6f8f5;--panel:#fff;--ink:#202820;--muted:#748074;--line:#e4eae2;--green:#26734d;--green2:#e7f4eb;--amber:#956514;--amber2:#fff4d9;--red:#a43d3d;--red2:#fceaea;--shadow:0 12px 34px rgba(31,55,37,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:28px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:#dff0e4;color:var(--green);display:grid;place-items:center;font-size:23px}.brand h1{font-size:21px;letter-spacing:-.5px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:650;font-size:13px}.btn:hover{border-color:#b9cbbb;background:#fbfdfb}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.primary:hover{background:#1d603e}.btn.soft{background:var(--green2);color:var(--green);border-color:transparent}.btn.danger{color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}
+.hero{background:linear-gradient(120deg,#e8f4e9,#f3f7ee);border:1px solid #e1ebdf;border-radius:24px;padding:26px 28px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.hero h2{font-size:25px;letter-spacing:-.8px;margin:0 0 5px}.hero p{margin:0;color:#627365;max-width:570px}.hero-mark{font-size:50px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px 17px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:4px;letter-spacing:-1px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}.dot.green{background:#36965e}.dot.amber{background:#d9a33b}.dot.red{background:#c95757}
+.layout{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(290px,.8fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{margin:0;font-size:16px;letter-spacing:-.2px}.sub{font-size:12px;color:var(--muted);margin:4px 0 0}.search-row{display:flex;gap:8px}.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:#80ad8c;box-shadow:0 0 0 3px #e8f4eb}.search-row .field{flex:1;min-width:0}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);background:#fff;color:#687568;border-radius:999px;padding:7px 11px;font-size:12px}.chip.active{background:#e8f4eb;border-color:#d1e7d7;color:var(--green);font-weight:700}
+.food-list{display:flex;flex-direction:column;gap:9px}.food{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}.food-icon{width:40px;height:40px;border-radius:12px;background:#f1f5ef;display:grid;place-items:center;font-size:19px;flex:none}.food-main{flex:1;min-width:0}.food-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.food-meta{font-size:11px;color:var(--muted);margin-top:2px}.food-actions{display:flex;align-items:center;gap:6px}.status{font-size:11px;font-weight:750;border-radius:999px;padding:5px 8px;white-space:nowrap}.status.safe{background:var(--green2);color:var(--green)}.status.uncertain{background:var(--amber2);color:var(--amber)}.status.unsafe{background:var(--red2);color:var(--red)}.iconbtn{border:0;background:transparent;color:#8a968a;padding:5px;border-radius:8px;font-size:17px}.iconbtn:hover{background:#f1f5ef;color:var(--green)}.iconbtn.fav{color:#c48b28}
+.empty{padding:30px 15px;text-align:center;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid .full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#586458;display:block;margin-bottom:5px}.form-actions{display:flex;gap:8px;margin-top:12px}.form-actions .btn{flex:1}.result-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}.result{border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;align-items:center;gap:10px}.result-info{flex:1;min-width:0}.result-info b{display:block;font-size:13px}.result-info small{color:var(--muted)}.notice{background:#fff8e7;border:1px solid #f2e4bf;border-radius:12px;padding:11px 12px;color:#765b23;font-size:12px;margin-top:13px}.history-item{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.history-item:last-child{border:0}.history-item span{color:var(--muted);display:block;font-size:11px}.note{color:#6d786d;font-size:12px;margin-top:4px;white-space:normal}.muted{color:var(--muted)}.hidden{display:none!important}
+footer{color:#859085;font-size:11px;text-align:center;margin:20px 0 0}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#25372a;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;z-index:5;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+dialog{border:0;border-radius:20px;padding:22px;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 70px #17251b33}dialog::backdrop{background:#17251b66}dialog h3{margin:0 0 8px}dialog p{font-size:13px;color:var(--muted)}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.hero{padding:21px}.hero h2{font-size:22px}.hero-mark{font-size:38px}.shell{padding:18px 14px 45px}.panel{padding:16px}}
+@media(max-width:480px){header{align-items:flex-start}.header-actions .btn{padding:8px 9px;font-size:11px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:23px}.stat-top{font-size:10px}.food{gap:8px;padding:10px}.food-icon{width:34px;height:34px}.food-actions{gap:1px}.status{font-size:10px;padding:5px 6px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="logo">🌿</div><div><h1>Glutenfrei</h1><p>Dein persönlicher Lebensmittel-Check</p></div></div>
+  <div class="header-actions">
+    <button class="btn" id="exportBtn">↓ Export</button>
+    <button class="btn" id="importBtn">↑ Import</button>
+    <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+  </div>
+</header>
+
+<section class="hero">
+  <div><h2>Bewusst einkaufen.<br>Entspannt geniessen.</h2><p>Verwalte deine Lebensmittel und prüfe Produktinformationen auf mögliche Glutenhinweise.</p></div>
+  <div class="hero-mark">🥑</div>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="stat-top"><span><i class="dot green"></i>Glutenfrei gekennzeichnet</span><span>✓</span></div><strong id="safeCount">0</strong></div>
+  <div class="stat"><div class="stat-top"><span><i class="dot amber"></i>Noch unklar</span><span>?</span></div><strong id="uncertainCount">0</strong></div>
+  <div class="stat"><div class="stat-top"><span><i class="dot red"></i>Gluten gefunden</span><span>!</span></div><strong id="unsafeCount">0</strong></div>
+</section>
+
+<div class="layout">
+<main>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Meine Lebensmittel</h3><p class="sub">Deine lokal gespeicherte Produktliste</p></div><button class="btn primary" id="showAdd">＋ Hinzufügen</button></div>
+    <div class="search-row"><input class="field" id="listSearch" placeholder="Lebensmittel suchen …"><button class="btn" id="clearSearch">Zurücksetzen</button></div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">Alle</button>
+      <button class="chip" data-filter="safe">Glutenfrei</button>
+      <button class="chip" data-filter="uncertain">Unklar</button>
+      <button class="chip" data-filter="unsafe">Glutenhaltig</button>
+      <button class="chip" data-filter="favorites">♥ Favoriten</button>
+    </div>
+    <div class="food-list" id="foodList"></div>
+  </section>
+
+  <section class="panel hidden" id="addPanel">
+    <div class="panel-head"><div><h3>Lebensmittel hinzufügen</h3><p class="sub">Manuell erfassen oder online suchen</p></div><button class="iconbtn" id="closeAdd" aria-label="Schliessen">✕</button></div>
+    <div class="form-grid">
+      <div class="full"><label for="productSearch">Produkt in Open Food Facts suchen</label><div class="search-row"><input class="field" id="productSearch" placeholder="z. B. Schokolade, Joghurt …"><button class="btn primary" id="searchProducts">Suchen</button></div></div>
+      <div class="full"><label for="barcode">Barcode eingeben</label><div class="search-row"><input class="field" id="barcode" inputmode="numeric" placeholder="EAN / GTIN"><button class="btn" id="lookupBarcode">Prüfen</button></div><div style="margin-top:7px"><button class="btn small" id="scanBtn">▣ Kamera-Scanner starten</button><span class="sub" id="scanHint" style="margin-left:8px;display:inline">Je nach Browser und Gerät verfügbar</span></div><div id="camera" class="hidden" style="width:100%;margin-top:10px;border-radius:12px;overflow:hidden;background:#111"></div></div>
+      <div class="full" id="onlineResults"></div>
+      <div class="full"><div style="border-top:1px solid var(--line);padding-top:14px;margin-top:2px"><b style="font-size:13px">Oder manuell erfassen</b></div></div>
+      <div class="full"><label for="foodName">Lebensmittelname *</label><input class="field" id="foodName" placeholder="z. B. Haferdrink Natur"></div>
+      <div><label for="category">Kategorie</label><select class="field" id="category"><option>Allgemein</option><option>Backwaren</option><option>Getreide & Mehl</option><option>Milchprodukte</option><option>Obst & Gemüse</option><option>Fleisch & Fisch</option><option>Snacks & Süsses</option><option>Getränke</option><option>Fertiggerichte</option><option>Gewürze & Saucen</option></select></div>
+      <div><label for="status">Prüfstatus</label><select class="field" id="status"><option value="uncertain">Noch unklar</option><option value="safe">Als glutenfrei gekennzeichnet</option><option value="unsafe">Gluten gefunden</option></select></div>
+      <div class="full"><label for="notes">Notiz / Zutatenhinweis</label><textarea class="field" id="notes" rows="2" placeholder="Eigene Notizen, Zutaten oder Hinweise …"></textarea></div>
+    </div>
+    <div class="form-actions"><button class="btn" id="cancelAdd">Abbrechen</button><button class="btn primary" id="saveFood">Lebensmittel speichern</button></div>
+    <div class="notice">Hinweis: Open Food Facts ist eine gemeinschaftlich gepflegte Datenbank. Fehlende oder unvollständige Angaben sind kein Beleg für Glutenfreiheit.</div>
+  </section>
+</main>
+
+<aside>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Zuletzt geprüft</h3><p class="sub">Deine letzten Produktchecks</p></div></div>
+    <div id="history"><div class="empty">Noch keine Prüfungen.</div></div>
+  </section>
+  <section class="panel">
+    <h3>So funktioniert die Prüfung</h3>
+    <p class="sub" style="line-height:1.65;margin-top:9px">Die App fragt Open Food Facts ab. Sie wertet hinterlegte Allergen- und Zutatenangaben sowie Glutenfrei-Kennzeichnungen aus.</p>
+    <div class="notice"><b>Wichtig bei Zöliakie</b><br>Ein fehlender Glutenhinweis bedeutet nicht automatisch glutenfrei. Prüfe immer die aktuelle Verpackung und achte auf mögliche Spuren und Kreuzkontamination.</div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Datenschutz</h3><p class="sub">Deine Liste bleibt auf diesem Gerät.</p></div>🔒</div>
+    <p class="sub" style="line-height:1.6">Lebensmittel und Notizen werden im lokalen Browser gespeichert. Für die Produktsuche werden Suchbegriffe oder Barcodes an Open Food Facts übertragen. Es gibt keinen eigenen Server und kein Benutzerkonto.</p>
+  </section>
+</aside>
+</div>
+<footer>Glutenfrei · Lokale Webapp · Produktdaten von Open Food Facts</footer>
+</div>
+<div class="toast" id="toast"></div>
+<dialog id="editDialog">
+  <h3>Lebensmittel bearbeiten</h3>
+  <input type="hidden" id="editId">
+  <label for="editName">Name</label><input class="field" id="editName">
+  <label for="editCategory" style="margin-top:10px">Kategorie</label><input class="field" id="editCategory">
+  <label for="editStatus" style="margin-top:10px">Prüfstatus</label><select class="field" id="editStatus"><option value="uncertain">Noch unklar</option><option value="safe">Als glutenfrei gekennzeichnet</option><option value="unsafe">Gluten gefunden</option></select>
+  <label for="editNotes" style="margin-top:10px">Notiz</label><textarea class="field" id="editNotes" rows="3"></textarea>
+  <div class="dialog-actions"><button class="btn" id="editCancel">Abbrechen</button><button class="btn primary" id="editSave">Speichern</button></div>
+</dialog>
+<script>
+(() => {
+'use strict';
+const KEY='glutenfrei_foods_v1', HIST='glutenfrei_history_v1';
+let foods=load(KEY,[]), history=load(HIST,[]), activeFilter='all', stream=null, scanTimer=null, html5Scanner=null;
+const $=id=>document.getElementById(id);
+function load(k,fallback){try{return JSON.parse(localStorage.getItem(k))||fallback}catch{return fallback}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(foods));localStorage.setItem(HIST,JSON.stringify(history))}catch(e){toast('Speicher voll. Bitte Daten exportieren.');}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+const statusLabel={safe:'Glutenfrei markiert',uncertain:'Noch unklar',unsafe:'Gluten gefunden'};
+const statusClass={safe:'safe',uncertain:'uncertain',unsafe:'unsafe'};
+const statusIcon={safe:'✓',uncertain:'?',unsafe:'!'};
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+  $('safeCount').textContent=foods.filter(x=>x.status==='safe').length;
+  $('uncertainCount').textContent=foods.filter(x=>x.status==='uncertain').length;
+  $('unsafeCount').textContent=foods.filter(x=>x.status==='unsafe').length;
+  const q=$('listSearch').value.toLowerCase().trim();
+  let shown=foods.filter(x=>(activeFilter==='all'||(activeFilter==='favorites'?x.favorite:x.status===activeFilter))&&(!q||(x.name+' '+x.category+' '+(x.notes||'')).toLowerCase().includes(q)));
+  $('foodList').innerHTML=shown.length?shown.map(x=>`<article class="food"><div class="food-icon">${categoryIcon(x.category)}</div><div class="food-main"><div class="food-name">${escapeHtml(x.name)}</div><div class="food-meta">${escapeHtml(x.category||'Allgemein')}${x.barcode?' · '+escapeHtml(x.barcode):''}</div>${x.notes?`<div class="note">${escapeHtml(x.notes)}</div>`:''}</div><span class="status ${statusClass[x.status]||'uncertain'}">${statusIcon[x.status]||'?'} ${statusLabel[x.status]||'Noch unklar'}</span><div class="food-actions"><button class="iconbtn ${x.favorite?'fav':''}" title="Favorit" data-fav="${x.id}">${x.favorite?'♥':'♡'}</button><button class="iconbtn" title="Bearbeiten" data-edit="${x.id}">✎</button><button class="iconbtn" title="Löschen" data-delete="${x.id}">×</button></div></article>`).join(''):`<div class="empty"><b>${foods.length?'Keine Treffer':'Deine Liste ist noch leer'}</b>${foods.length?'Passe deine Suche oder den Filter an.':'Füge dein erstes Lebensmittel hinzu.'}</div>`;
+  $('history').innerHTML=history.length?history.slice(0,8).map(h=>`<div class="history-item"><b>${escapeHtml(h.name)}</b> <span>${escapeHtml(h.result)} · ${new Date(h.date).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})}</span></div>`).join(''):'<div class="empty">Noch keine Prüfungen.</div>';
+}
+function categoryIcon(c=''){if(c.includes('Milch'))return '🥛';if(c.includes('Back'))return '🥖';if(c.includes('Getreide'))return '🌾';if(c.includes('Obst'))return '🍎';if(c.includes('Fleisch')||c.includes('Fisch'))return '🐟';if(c.includes('Süss'))return '🍫';if(c.includes('Getränke'))return '🥤';if(c.includes('Gewürze'))return '🧂';if(c.includes('Fertig'))return '🍲';return '🥑'}
+function openAdd(){$('addPanel').classList.remove('hidden');$('addPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeAdd(){stopScanner();$('addPanel').classList.add('hidden')}
+$('showAdd').onclick=openAdd;$('closeAdd').onclick=closeAdd;$('cancelAdd').onclick=closeAdd;
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('listSearch').addEventListener('input',render);$('clearSearch').onclick=()=>{$('listSearch').value='';render()};
+$('foodList').addEventListener('click',e=>{
+ const fav=e.target.closest('[data-fav]'), edit=e.target.closest('[data-edit]'), del=e.target.closest('[data-delete]');
+ if(fav){const x=foods.find(a=>a.id===fav.dataset.fav);x.favorite=!x.favorite;persist();render()}
+ if(edit){const x=foods.find(a=>a.id===edit.dataset.edit);$('editId').value=x.id;$('editName').value=x.name;$('editCategory').value=x.category;$('editStatus').value=x.status;$('editNotes').value=x.notes||'';$('editDialog').showModal()}
+ if(del){if(confirm('Dieses Lebensmittel wirklich löschen?')){foods=foods.filter(a=>a.id!==del.dataset.delete);persist();render()}}
+});
+$('editCancel').onclick=()=>$('editDialog').close();
+$('editSave').onclick=()=>{const x=foods.find(a=>a.id===$('editId').value);if(!x)return;x.name=$('editName').value.trim()||x.name;x.category=$('editCategory').value.trim()||'Allgemein';x.status=$('editStatus').value;x.notes=$('editNotes').value.trim();persist();render();$('editDialog').close();toast('Änderungen gespeichert')};
+function addFood(item){const exists=item.barcode&&foods.find(x=>x.barcode===item.barcode);if(exists){Object.assign(exists,item);persist();render();toast('Produkt aktualisiert');return}foods.unshift({id:uid(),favorite:false,category:'Allgemein',status:'uncertain',...item});persist();render();toast('Lebensmittel gespeichert')}
+$('saveFood').onclick=()=>{const name=$('foodName').value.trim();if(!name){toast('Bitte einen Namen eingeben');$('foodName').focus();return}addFood({name,category:$('category').value,status:$('status').value,notes:$('notes').value.trim(),barcode:$('barcode').value.trim()});$('foodName').value='';$('notes').value='';$('barcode').value='';closeAdd()};
+function classify(p){
+ const ingredients=(p.ingredients_text||'').toLowerCase(), allergens=(p.allergens||'').toLowerCase(), tags=(p.allergens_tags||[]).join(' ').toLowerCase(), labels=(p.labels||'').toLowerCase()+' '+(p.labels_tags||[]).join(' ').toLowerCase();
+ const glutenTerms=/gluten|weizen|roggen|gerste|dinkel|triticale|malz/;
+ const glutenFree=/gluten[- ]?frei|gluten-free|sans gluten|senza glutine|sin gluten/;
+ const declared=glutenFree.test(labels);
+ const contains=glutenTerms.test(allergens+' '+tags) || /weizenmehl|roggenmehl|gerstenmalz|dinkelmehl|weizen|roggen|gerste|dinkel|triticale/.test(ingredients);
+ if(contains)return {status:'unsafe',reason:'Glutenhaltiges Getreide oder Gluten als Allergen angegeben.'};
+ if(declared)return {status:'safe',reason:'Das Produkt ist in Open Food Facts als glutenfrei gekennzeichnet. Verpackung trotzdem kontrollieren.'};
+ return {status:'uncertain',reason:'Keine eindeutige Glutenfrei-Kennzeichnung gefunden. Zutaten und Verpackung selbst prüfen.'};
+}
+function guessCategory(p){const s=((p.categories||'')+' '+(p.product_name||'')).toLowerCase();if(/milk|yog|cheese|milch|käse/.test(s))return 'Milchprodukte';if(/bread|bakery|brot|cracker/.test(s))return 'Backwaren';if(/cereal|flour|grain|oat|mehl|getreide/.test(s))return 'Getreide & Mehl';if(/chocolate|candy|snack|schokolade/.test(s))return 'Snacks & Süsses';if(/drink|water|juice|beverage|getränk/.test(s))return 'Getränke';if(/fruit|vegetable|obst|gemüse/.test(s))return 'Obst & Gemüse';return 'Allgemein'}
+function recordCheck(name,status){history.unshift({name,result:statusLabel[status],date:new Date().toISOString()});history=history.slice(0,50);persist();render()}
+function productToItem(p){const c=classify(p);return {name:p.product_name||p.product_name_de||'Unbekanntes Produkt',category:guessCategory(p),status:c.status,notes:[c.reason,p.brands?'Marke: '+p.brands:'',p.ingredients_text?'Zutaten: '+p.ingredients_text.slice(0,450):'',p.allergens?'Allergene: '+p.allergens:''].filter(Boolean).join('\n'),barcode:p.code||''}}
+async function api(url){const r=await fetch(url,{headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('Netzwerkfehler ('+r.status+')');return r.json()}
+function showResult(p){const item=productToItem(p);recordCheck(item.name,item.status);$('onlineResults').innerHTML=`<div class="result"><div class="result-info"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.category)} · ${escapeHtml(statusLabel[item.status])}</small><div class="note">${escapeHtml(item.notes.split('\n')[0])}</div></div><button class="btn primary small" id="addFound">Hinzufügen</button></div>`;$('addFound').onclick=()=>{addFood(item);$('onlineResults').innerHTML='';$('foodName').value='';closeAdd()};$('foodName').value=item.name;$('category').value=item.category;$('status').value=item.status;$('notes').value=item.notes;$('barcode').value=item.barcode}
+$('searchProducts').onclick=async()=>{const q=$('productSearch').value.trim();if(!q){toast('Bitte Suchbegriff eingeben');return}const box=$('onlineResults');box.innerHTML='<p class="sub">Suche läuft …</p>';try{const u='https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=8&fields=code,product_name,product_name_de,brands,categories,ingredients_text,allergens,allergens_tags,labels,labels_tags';const data=await api(u);const ps=(data.products||[]).filter(p=>p.product_name||p.product_name_de);if(!ps.length){box.innerHTML='<div class="empty">Keine passenden Produkte gefunden.</div>';return}box.innerHTML='<div class="sub">Suchergebnisse aus Open Food Facts</div>'+ps.map((p,i)=>{const c=classify(p);return `<div class="result"><div class="result-info"><b>${escapeHtml(p.product_name||p.product_name_de)}</b><small>${escapeHtml(p.brands||'Marke unbekannt')} · ${escapeHtml(statusLabel[c.status])}</small></div><button class="btn small" data-result="${i}">Auswählen</button></div>`}).join('');box.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>showResult(ps[Number(b.dataset.result)]));}catch(e){box.innerHTML='<div class="notice">Die Online-Suche ist gerade nicht erreichbar. Prüfe deine Internetverbindung oder versuche es später erneut.</div>'}};
+async function lookup(code){code=code.trim();if(!/^\d{8,14}$/.test(code)){toast('Bitte einen gültigen Barcode eingeben');return}const box=$('onlineResults');box.innerHTML='<p class="sub">Barcode wird geprüft …</p>';try{const data=await api('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=code,product_name,product_name_de,brands,categories,ingredients_text,allergens,allergens_tags,labels,labels_tags');if(data.status!==1||!data.product){box.innerHTML='<div class="notice">Produkt nicht gefunden. Du kannst es unten manuell erfassen.</div>';return}showResult(data.product)}catch(e){box.innerHTML='<div class="notice">Produktdaten konnten nicht geladen werden. Bitte Verbindung prüfen.</div>'}}
+$('lookupBarcode').onclick=()=>lookup($('barcode').value);$('barcode').addEventListener('keydown',e=>{if(e.key==='Enter')lookup($('barcode').value)});$('productSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchProducts').click()});
+function loadScript(src,timeoutMs=12000){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script');let done=false;
+  const finish=(err)=>{if(done)return;done=true;clearTimeout(timer);if(err){script.remove();reject(err)}else resolve()};
+  const timer=setTimeout(()=>finish(new Error('Der Scanner konnte nicht aus dem Internet geladen werden. Bitte WLAN/Mobilfunk prüfen oder einen Inhaltsblocker deaktivieren.')),timeoutMs);
+  script.src=src;script.async=true;
+  script.onload=()=>window.Html5Qrcode?finish():finish(new Error('Scanner-Bibliothek unvollständig geladen.'));
+  script.onerror=()=>finish(new Error('Scanner-Bibliothek nicht erreichbar.'));
+  document.head.appendChild(script);
+ });
+}
+async function loadScannerLibrary(){
+ if(window.Html5Qrcode)return;
+ try{await loadScript('https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js');}
+ catch(first){
+  if(window.Html5Qrcode)return;
+  await loadScript('https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js');
+ }
+}
+async function startScanner(){
+ const hint=$('scanHint'), button=$('scanBtn');
+ if(!window.isSecureContext){
+  hint.textContent='Kamerazugriff blockiert: Bitte diese App über eine HTTPS-Adresse öffnen, nicht als lokale Datei.';
+  toast('Für den Kamera-Scan muss die App über HTTPS geöffnet werden.');return;
+ }
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  hint.textContent='Dieser Browser stellt keinen Kamerazugriff bereit. Bitte die Seite direkt in Chrome öffnen.';
+  toast('Kamera-API nicht verfügbar.');return;
+ }
+ button.disabled=true;button.textContent='Scanner lädt …';
+ try{
+  hint.textContent='1/3 Scanner-Bibliothek wird geladen …';
+  await loadScannerLibrary();
+  hint.textContent='2/3 Kameraberechtigung wird angefragt …';
+  const cameras=await Html5Qrcode.getCameras();
+  if(!cameras || !cameras.length)throw new Error('Keine Kamera gefunden.');
+  const backCamera=cameras.find(c=>/back|rear|environment|rück/i.test(c.label))||cameras[cameras.length-1];
+  const box=$('camera');box.innerHTML='';box.classList.remove('hidden');
+  html5Scanner=new Html5Qrcode('camera',{verbose:false});
+  const formats=[Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,Html5QrcodeSupportedFormats.CODE_128];
+  hint.textContent='3/3 Kamera startet … Barcode ruhig in den Kamerabereich halten.';
+  await html5Scanner.start(
+   backCamera.id,
+   {fps:12,qrbox:(w,h)=>({width:Math.max(180,Math.min(300,Math.floor(w*.86))),height:Math.max(90,Math.min(150,Math.floor(h*.32)))}),formatsToSupport:formats,disableFlip:true},
+   decodedText=>{
+    $('barcode').value=decodedText;
+    stopScanner();
+    lookup(decodedText);
+   },
+   ()=>{}
+  );
+  hint.textContent='Kamera aktiv. Barcode in den Rahmen halten.';
+  button.textContent='Scanner stoppen';
+ }catch(e){
+  const msg=e&&e.message?e.message:String(e);
+  stopScanner();
+  if(/NotAllowed|Permission|denied|Permission dismissed/i.test(msg))hint.textContent='Kamerazugriff verweigert. In Chrome auf das Schloss-Symbol neben der Adresse tippen, Website-Berechtigungen öffnen und Kamera erlauben.';
+  else if(/NotFound|No camera|Keine Kamera/i.test(msg))hint.textContent='Keine Kamera gefunden. Prüfe, ob eine andere App die Kamera verwendet.';
+  else if(/NotReadable|Could not start|in use/i.test(msg))hint.textContent='Kamera ist belegt. Schließe andere Kamera-Apps und versuche es erneut.';
+  else hint.textContent='Scanner-Fehler: '+msg;
+  toast('Scanner konnte nicht gestartet werden.');
+ }finally{button.disabled=false;if(!html5Scanner)button.textContent='▣ Kamera-Scanner starten'}
+}
+function stopScanner(){
+ if(html5Scanner){const sc=html5Scanner;html5Scanner=null;sc.stop().catch(()=>{}).finally(()=>{try{sc.clear()}catch{}})}
+ $('camera').innerHTML='';$('camera').classList.add('hidden');
+ $('scanBtn').textContent='▣ Kamera-Scanner starten';
+ if(!/blockiert|verweigert|nicht verfügbar|nicht gestartet|Keine Kamera|Scanner-Fehler|Kamera ist belegt|Kamerazugriff/i.test($('scanHint').textContent))
+  $('scanHint').textContent='Je nach Browser und Gerät verfügbar';
+}
+$('scanBtn').onclick=()=>html5Scanner?stopScanner():startScanner();
+$('exportBtn').onclick=()=>{const data={app:'Glutenfrei',version:1,exportedAt:new Date().toISOString(),foods,history};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='glutenfrei-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportiert')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!d||!Array.isArray(d.foods))throw new Error();if(!confirm('Import ersetzt deine aktuelle Liste und deinen Prüfverlauf. Fortfahren?'))return;foods=d.foods;history=Array.isArray(d.history)?d.history:[];persist();render();toast('Backup importiert')}catch{toast('Datei ist kein gültiges Glutenfrei-Backup')}e.target.value=''};
+render();
+})();
+</script>
+</body>
+</html>
